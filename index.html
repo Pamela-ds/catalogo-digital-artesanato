@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ateliê Arte & Cultura - Catálogo Digital</title>
+    <style>
+        :root {
+            --cor-primaria: #8B4513; /* Tom terroso/madeira */
+            --cor-secundaria: #D2691E;
+            --cor-fundo: #FAF6F0;
+            --cor-texto: #2C2C2C;
+            --branco: #FFFFFF;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--cor-fundo); color: var(--cor-texto); line-height: 1.6; }
+
+        header {
+            background: linear-gradient(rgba(44, 24, 16, 0.8), rgba(44, 24, 16, 0.8)), url('https://unsplash.com') center/cover;
+            color: var(--branco);
+            text-align: center;
+            padding: 3rem 1.5rem;
+        }
+        header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+        header p { max-width: 600px; margin: 0 auto; font-size: 1rem; opacity: 0.9; }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 2rem 1rem; }
+
+        .sobre {
+            background: var(--branco);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--cor-primaria);
+        }
+        .sobre h2 { color: var(--cor-primaria); margin-bottom: 0.5rem; font-size: 1.3rem; }
+
+        .filtros { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; margin-bottom: 1.5rem; }
+        .btn-filtro {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--cor-primaria);
+            background: transparent;
+            color: var(--cor-primaria);
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-filtro.ativo, .btn-filtro:hover { background: var(--cor-primaria); color: var(--branco); }
+
+        .grid-pecas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--branco);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s;
+        }
+        .card:hover { transform: translateY(-4px); }
+        .card img { width: 100%; height: 220px; object-fit: cover; background: #eee; }
+        .card-body { padding: 1.2rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .categoria-tag { font-size: 0.75rem; text-transform: uppercase; color: var(--cor-secundaria); font-weight: bold; }
+        .card h3 { margin: 0.3rem 0; font-size: 1.15rem; }
+        .card p { font-size: 0.9rem; color: #555; margin-bottom: 1rem; }
+        .preco { font-weight: bold; font-size: 1.1rem; color: var(--cor-primaria); margin-bottom: 0.8rem; }
+
+        .btn-whats {
+            display: block;
+            text-align: center;
+            background: #25D366;
+            color: var(--branco);
+            text-decoration: none;
+            padding: 0.7rem;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .btn-whats:hover { background: #1ebe5d; }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: #2C1810;
+            color: var(--branco);
+            margin-top: 3rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 id="nome-atelie">Ateliê Raízes de Embu</h1>
+        <p id="subtitulo-atelie">Arte manual, tradição e identidade cultural produzida artesanalmente em Embu das Artes - SP.</p>
+    </header>
+
+    <main class="container">
+        <section class="sobre">
+            <h2>Sobre o Artesão e o Processo Criativo</h2>
+            <p id="historia-artesao">
+                Espaço dedicado à preservação do artesanato tradicional. Cada peça é esculpida e pintada à mão utilizando técnicas passadas de geração em geração, valorizando a cultura local e materiais sustentáveis.
+            </p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;"><strong>Endereço:</strong> <span id="endereco-atelie">Centro Histórico, Embu das Artes - SP</span></p>
+        </section>
+
+        <div class="filtros" id="container-filtros">
+            <button class="btn-filtro ativo" onclick="filtrarPecas('todos', this)">Todas as Peças</button>
+            <button class="btn-filtro" onclick="filtrarPecas('ceramica', this)">Cerâmica</button>
+            <button class="btn-filtro" onclick="filtrarPecas('madeira', this)">Madeira</button>
+            <button class="btn-filtro" onclick="filtrarPecas('decoracao', this)">Decoração</button>
+        </div>
+
+        <section class="grid-pecas" id="catalogo"></section>
+    </main>
+
+    <footer>
+        <p>Catálogo Digital desenvolvido como Projeto de Extensão Universitária - Sistemas de Informação.</p>
+        <p style="opacity: 0.7; font-size: 0.8rem; margin-top: 0.3rem;">Programa de Ação e Difusão Cultural</p>
+    </footer>
+
+    <script>
+        // CONFIGURAÇÃO DO ARTESÃO (Basta editar estes dados após a entrevista)
+        const TELEFONE_WHATSAPP = "5511999999999"; // Colocar DDI + DDD + Número
+
+        // BANCO DE DADOS EM JSON DAS PEÇAS
+        const pecas = [
+            {
+                id: 1,
+                nome: "Vaso Terracota Esculpido",
+                categoria: "ceramica",
+                categoriaLabel: "Cerâmica",
+                descricao: "Peça modelada manualmente em argila natural com queima artesanal e acabamento rústico.",
+                preco: "R$ 85,00",
+                imagem: "https://unsplash.com"
+            },
+            {
+                id: 2,
+                nome: "Escultura Entalhada em Madeira",
+                categoria: "madeira",
+                categoriaLabel: "Madeira",
+                descricao: "Entalhe feito à mão em madeira de reaproveitamento, retratando a fauna brasileira.",
+                preco: "R$ 140,00",
+                imagem: "https://unsplash.com"
+            },
+            {
+                id: 3,
+                nome: "Mandala Pintada à Mão",
+                categoria: "decoracao",
+                categoriaLabel: "Decoração",
+                descricao: "Pintura exclusiva com pigmentos naturais sobre base circular de MDF reflorestado.",
+                preco: "R$ 95,00",
+                imagem: "https://unsplash.com"
+            }
+        ];
+
+        function renderizarCatalogo(lista) {
+            const container = document.getElementById('catalogo');
+            container.innerHTML = "";
+
+            lista.forEach(peca => {
+                const mensagem = encodeURIComponent(`Olá! Vi a peça "${peca.nome}" no Catálogo Digital e gostaria de saber mais detalhes.`);
+                const linkWhats = `https://wa.me{TELEFONE_WHATSAPP}?text=${mensagem}`;
+
+                container.innerHTML += `
+                    <article class="card">
+                        <img src="${peca.imagem}" alt="${peca.nome}">
+                        <div class="card-body">
+                            <div>
+                                <span class="categoria-tag">${peca.categoriaLabel}</span>
+                                <h3>${peca.nome}</h3>
+                                <p>${peca.descricao}</p>
+                            </div>
+                            <div>
+                                <div class="preco">${peca.preco}</div>
+                                <a href="${linkWhats}" target="_blank" class="btn-whats">Encomendar no WhatsApp</a>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            });
+        }
+
+        function filtrarPecas(categoria, botao) {
+            document.querySelectorAll('.btn-filtro').forEach(btn => btn.classList.remove('ativo'));
+            botao.classList.add('ativo');
+
+            if (categoria === 'todos') {
+                renderizarCatalogo(pecas);
+            } else {
+                const filtradas = pecas.filter(p => p.categoria === categoria);
+                renderizarCatalogo(filtradas);
+            }
+        }
+
+        // Inicializa o catálogo
+        renderizarCatalogo(pecas);
+    </script>
+</body>
+</html>
