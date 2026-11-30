@@ -3,167 +3,126 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ateliê Arte & Artesanato - Catálogo Digital</title>
+    <title>Ateliê Arte & Artesanato - Cotia</title>
     <style>
-        :root {
-            --cor-primaria: #1E6091;
-            --cor-secundaria: #2A85B5;
-            --cor-fundo: #F0F5F9;
-            --cor-texto: #243442;
-            --branco: #FFFFFF;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: var(--cor-fundo); color: var(--cor-texto); line-height: 1.6; }
-
-        header {
-            background: linear-gradient(135deg, #102A43 0%, #1E6091 100%);
-            color: var(--branco);
-            text-align: center;
-            padding: 3rem 1.5rem;
-        }
-        header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
-        header p { max-width: 640px; margin: 0 auto; font-size: 1rem; opacity: 0.92; }
-
-        .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1rem; }
-
-        .sobre {
-            background: var(--branco);
-            padding: 1.5rem;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(16, 42, 67, 0.08);
-            margin-bottom: 2rem;
-            border-left: 5px solid var(--cor-primaria);
-        }
-        .sobre h2 { color: var(--cor-primaria); margin-bottom: 0.5rem; font-size: 1.3rem; }
-
-        .btn-whats-topo {
-            display: inline-block;
-            margin-top: 1rem;
-            background: #25D366;
-            color: var(--branco);
-            text-decoration: none;
-            padding: 0.65rem 1.2rem;
-            border-radius: 6px;
-            font-weight: bold;
-            font-size: 0.95rem;
-            transition: 0.2s;
-        }
-        .btn-whats-topo:hover { background: #1ebe5d; }
-
-        .filtros { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; margin-bottom: 1.5rem; }
-        .btn-filtro {
-            padding: 0.5rem 1rem;
-            border: 1px solid var(--cor-primaria);
-            background: transparent;
-            color: var(--cor-primaria);
-            border-radius: 20px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: 0.3s;
-        }
-        .btn-filtro.ativo, .btn-filtro:hover { background: var(--cor-primaria); color: var(--branco); }
-
-        .grid-pecas {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .card {
-            background: var(--branco);
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 3px 10px rgba(16, 42, 67, 0.1);
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.2s;
-        }
-        .card:hover { transform: translateY(-4px); }
-        .card img, .card video {
-            width: 100%;
-            height: 250px;
-            object-fit: cover;
-            background: #dce6ee;
-            display: block;
-        }
-        .card-body { padding: 1.2rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-        .categoria-tag { font-size: 0.75rem; text-transform: uppercase; color: var(--cor-secundaria); font-weight: bold; }
-        .card h3 { margin: 0.3rem 0; font-size: 1.15rem; color: #102A43; }
-        .card p { font-size: 0.9rem; color: #486581; margin-bottom: 1rem; }
-        .preco { font-weight: bold; font-size: 1.05rem; color: var(--cor-primaria); margin-bottom: 0.8rem; }
-
-        .btn-whats {
-            display: block;
-            text-align: center;
-            background: #25D366;
-            color: var(--branco);
-            text-decoration: none;
-            padding: 0.7rem;
-            border-radius: 6px;
-            font-weight: bold;
-            transition: 0.2s;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background-color: #F0F5F9; color: #243442; line-height: 1.5; }
+        header { background: linear-gradient(135deg, #102A43, #1E6091); color: #fff; text-align: center; padding: 40px 20px; }
+        header h1 { font-size: 28px; margin-bottom: 8px; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+        .sobre { background: #fff; padding: 20px; border-radius: 10px; border-left: 5px solid #1E6091; margin-bottom: 30px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+        .sobre h2 { color: #1E6091; margin-bottom: 10px; }
+        .btn-whats { display: inline-block; background: #25D366; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 6px; font-weight: bold; margin-top: 12px; text-align: center; }
         .btn-whats:hover { background: #1ebe5d; }
-
-        footer {
-            text-align: center;
-            padding: 2rem 1rem;
-            background: #102A43;
-            color: var(--branco);
-            margin-top: 3rem;
-            font-size: 0.9rem;
-        }
+        .secao-titulo { color: #102A43; border-bottom: 2px solid #1E6091; padding-bottom: 6px; margin: 30px 0 20px; font-size: 22px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+        .card { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 3px 8px rgba(0,0,0,0.1); display: flex; flex-direction: column; justify-content: space-between; }
+        .card img, .card video { width: 100%; height: 240px; object-fit: cover; background: #dce6ee; display: block; }
+        .card-info { padding: 15px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
+        .card-info h3 { font-size: 17px; color: #102A43; margin-bottom: 6px; }
+        .card-info p { font-size: 14px; color: #486581; margin-bottom: 12px; }
+        .card-info .btn-whats { width: 100%; margin-top: auto; }
+        footer { background: #102A43; color: #fff; text-align: center; padding: 25px; margin-top: 40px; font-size: 14px; }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1 id="nome-atelie">Ateliê Arte & Artesanato - Cotia</h1>
-        <p id="subtitulo-atelie">Fontes decorativas e peças artesanais exclusivas produzidas manualmente sob encomenda em Cotia - SP.</p>
-    </header>
+<header>
+    <h1>Ateliê Arte & Artesanato - Cotia</h1>
+    <p>Fontes decorativas e peças artesanais exclusivas produzidas manualmente sob encomenda em Cotia - SP.</p>
+</header>
 
-    <main class="container">
-        <section class="sobre">
-            <h2>Nossa História e Trabalho Artesanal</h2>
-            <p id="historia-artesao">
-                A paixão pelo artesanato começou em casa, antes mesmo da pandemia, com a produção manual de peças decorativas exclusivas. Com o crescimento do trabalho, o ateliê também marcou presença na tradicional Feira de Artesanato do Centro de Cotia, levando arte e criatividade diretamente ao público. Hoje, a produção funciona em formato home office em Cotia - SP, atendendo exclusivamente sob encomenda para criar fontes decorativas e artesanatos personalizados com acabamento manual detalhado.
-            </p>
-            <p style="margin-top: 0.5rem; font-size: 0.9rem;"><strong>Atendimento:</strong> <span id="endereco-atelie">Cotia - SP (Produção artesanal em ateliê próprio — exclusivamente sob encomenda)</span></p>
-            <a href="https://wa.me." target="_blank" class="btn-whats-topo">Falar no WhatsApp: (11) 98078-2810</a>
-        </section>
+<div class="container">
+    <div class="sobre">
+        <h2>Nossa História e Trabalho Artesanal</h2>
+        <p>A paixão pelo artesanato começou em casa, antes mesmo da pandemia, com a produção manual de peças decorativas exclusivas. Com o crescimento do trabalho, o ateliê também marcou presença na tradicional Feira de Artesanato do Centro de Cotia, levando arte e criatividade diretamente ao público. Hoje, a produção funciona em formato home office em Cotia - SP, atendendo exclusivamente sob encomenda para criar fontes decorativas e artesanatos personalizados com acabamento manual detalhado.</p>
+        <p style="margin-top: 8px; font-size: 14px;"><strong>Atendimento:</strong> Cotia - SP (Produção artesanal em ateliê próprio — exclusivamente sob encomenda)</p>
+        <a class="btn-whats" href="https://wa.me." target="_blank">Falar no WhatsApp</a>
+    </div>
 
-        <div class="filtros" id="container-filtros">
-            <button class="btn-filtro ativo" onclick="filtrarPecas('todos', this)">Todas as Peças</button>
-            <button class="btn-filtro" onclick="filtrarPecas('fontes', this)">Fontes Decorativas</button>
-            <button class="btn-filtro" onclick="filtrarPecas('vasos', this)">Vasos & Jardim</button>
-            <button class="btn-filtro" onclick="filtrarPecas('casa', this)">Casa & Organização</button>
-            <button class="btn-filtro" onclick="filtrarPecas('tematicos', this)">Temáticos & Presentes</button>
+    <h2 class="secao-titulo">Fontes Decorativas</h2>
+    <div class="grid">
+        <div class="card">
+            <video src="https://githubusercontent.com" controls muted loop playsinline></video>
+            <div class="card-info">
+                <div><h3>Fonte Artesanal Decorativa</h3><p>Fonte produzida manualmente sob encomenda com queda d'água relaxante.</p></div>
+                <a class="btn-whats" href="https://wa.me." target="_blank">Encomendar no WhatsApp</a>
+            </div>
         </div>
+        <div class="card">
+            <video src="https://githubusercontent.com" controls muted loop playsinline></video>
+            <div class="card-info">
+                <div><h3>Fonte Cascata Artesanal</h3><p>Modelo exclusivo confeccionado à mão para salas, varandas ou escritórios.</p></div>
+                <a class="btn-whats" href="https://wa.me." target="_blank">Encomendar no WhatsApp</a>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://githubusercontent.com" alt="Fonte Pet">
+            <div class="card-info">
+                <div><h3>Fonte Bebedouro Pet</h3><p>Fonte decorativa e funcional para manter a água fresca em movimento para pets.</p></div>
+                <a class="btn-whats" href="https://wa.me." target="_blank">Encomendar no WhatsApp</a>
+            </div>
+        </div>
+    </div>
 
-        <section class="grid-pecas" id="catalogo"></section>
-    </main>
-
-    <footer>
-        <p>Ateliê Arte & Artesanato - Cotia/SP</p>
-        <p style="opacity: 0.75; font-size: 0.85rem; margin-top: 0.3rem;">Peças artesanais exclusivas feitas à mão sob encomenda | WhatsApp: (11) 98078-2810</p>
-    </footer>
-
-    <script>
-        const TELEFONE_WHATSAPP = "5511980782810";
-
-        const pecas = [
-            // FONTES DECORATIVAS
-            { id: 1, tipo: "video", arquivo: "Fonte1.mp4", nome: "Fonte Artesanal Decorativa (Vídeo)", categoria: "fontes", categoriaLabel: "Fontes Decorativas", descricao: "Fonte produzida manualmente sob encomenda com queda d'água relaxante e acabamento artesanal.", preco: "Sob encomenda" },
-            { id: 2, tipo: "video", arquivo: "fonte2.mp4", nome: "Fonte Cascata Artesanal (Vídeo)", categoria: "fontes", categoriaLabel: "Fontes Decorativas", descricao: "Modelo exclusivo confeccionado à mão para trazer harmonia e movimento para salas, varandas ou escritórios.", preco: "Sob encomenda" },
-            { id: 3, tipo: "imagem", arquivo: "fonte pet.jpg", nome: "Fonte Bebedouro Pet Artesanal", categoria: "fontes", categoriaLabel: "Fontes Decorativas", descricao: "Fonte decorativa e funcional ideal para manter a água fresca e em movimento para pets.", preco: "Sob encomenda" },
-
-            // VASOS & JARDIM
-            { id: 4, tipo: "imagem", arquivo: "3 vasos de planta.jpg", nome: "Conjunto 3 Vasos de Planta", categoria: "vasos", categoriaLabel: "Vasos & Jardim", descricao: "Trio de vasos artesanais decorativos para composições de plantas naturais ou artificiais.", preco: "Sob encomenda" },
-            { id: 5, tipo: "imagem", arquivo: "vaso artesanal duplo.jpg", nome: "Vaso Artesanal Duplo", categoria: "vasos", categoriaLabel: "Vasos & Jardim", descricao: "Peça dupla produzida manualmente com design diferenciado para arranjos e suculentas.", preco: "Sob encomenda" },
-            { id: 6, tipo: "imagem", arquivo: "vaso artesanal.jpg", nome: "Vaso Decorativo Artesanal", categoria: "vasos", categoriaLabel: "Vasos & Jardim", descricao: "Vaso confeccionado à mão com textura e pintura artesanal para decoração de interiores.", preco: "Sob encomenda" },
-            { id: 7, tipo: "imagem", arquivo: "vaso artesanal2.jpg", nome: "Vaso Artesanal Estilizado", categoria: "vasos", categoriaLabel: "Vasos & Jardim", descricao: "Modelo artesanal exclusivo para destacar plantas e compor ambientes acolhedores.", preco: "Sob encomenda" },
-            { id: 8, tipo: "imagem", arquivo: "planta.jpg", nome: "Arranjo e Vaso Artesanal", categoria: "vasos", categoriaLabel: "Vasos & Jardim", descricao: "Composição decorativa feita à mão para salas, mesas e varandas.", preco: "Sob encomenda" },
-            { id: 9, tipo: "imagem", arquivo: "vaso de planta emoji.jpg", nome: "Vaso de Planta Emoji", categoria: "vasos", categoriaLabel: "Vasos & Jardim", descricao: "Vaso artesanal divertido com expressão de emoji para dar um toque criativo ao ambiente.", preco: "Sob encomenda" },
-            { id: 10, tipo: "imagem", arquivo: "vaso emoji estrela.jpg", nome: "Vaso Emoji Estrela", categoria: "vasos", categoriaLabel: "Vasos & Jardim", descricao: "Vaso decorativo pintado à mão com tema emoji estrela, ideal para suculentas e presentes.", preco: "Sob encomenda" },
-            { id: 11, tipo: "imagem", arquivo: "vaso emoji.jpg", nome: "Mini Vaso Decorativo Emoji", categoria: "vasos", categoriaLabel: "Vasos & Jardim", descricao: "Peça artesanal personalizada com pintura temática de emoji para mesas e estantes.", preco: "Sob encomenda" },
+    <h2 class="secao-titulo">Vasos & Jardim</h2>
+    <div class="grid">
+        <div class="card">
+            <img src="https://githubusercontent.com" alt="3 Vasos">
+            <div class="card-info">
+                <div><h3>Conjunto 3 Vasos de Planta</h3><p>Trio de vasos artesanais decorativos para plantas naturais ou artificiais.</p></div>
+                <a class="btn-whats" href="https://wa.me." target="_blank">Encomendar no WhatsApp</a>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://githubusercontent.com" alt="Vaso Duplo">
+            <div class="card-info">
+                <div><h3>Vaso Artesanal Duplo</h3><p>Peça dupla produzida manualmente com design diferenciado para arranjos.</p></div>
+                <a class="btn-whats" href="https://wa.me." target="_blank">Encomendar no WhatsApp</a>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://githubusercontent.com" alt="Vaso Artesanal">
+            <div class="card-info">
+                <div><h3>Vaso Decorativo Artesanal</h3><p>Vaso confeccionado à mão com textura e pintura artesanal.</p></div>
+                <a class="btn-whats" href="https://wa.me." target="_blank">Encomendar no WhatsApp</a>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://githubusercontent.com" alt="Vaso Estilizado">
+            <div class="card-info">
+                <div><h3>Vaso Artesanal Estilizado</h3><p>Modelo artesanal exclusivo para destacar plantas e compor ambientes.</p></div>
+                <a class="btn-whats" href="https://wa.me." target="_blank">Encomendar no WhatsApp</a>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://githubusercontent.com" alt="Enfeite Planta">
+            <div class="card-info">
+                <div><h3>Arranjo e Vaso Artesanal</h3><p>Composição decorativa feita à mão para salas, mesas e varandas.</p></div>
+                <a class="btn-whats" href="https://wa.me." target="_blank">Encomendar no WhatsApp</a>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://githubusercontent.com" alt="Vaso Emoji">
+            <div class="card-info">
+                <div><h3>Vaso de Planta Emoji</h3><p>Vaso artesanal divertido com expressão de emoji para dar um toque criativo.</p></div>
+                <a class="btn-whats" href="https://wa.me." target="_blank">Encomendar no WhatsApp</a>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://githubusercontent.com" alt="Vaso Emoji Estrela">
+            <div class="card-info">
+                <div><h3>Vaso Emoji Estrela</h3><p>Vaso decorativo pintado à mão com tema emoji estrela.</p></div>
+                <a class="btn-whats" href="https://wa.me." target="_blank">Encomendar no WhatsApp</a>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://githubusercontent.com" alt="Mini Vaso Emoji">
+            <div class="card-info">
+                <div><h3>Mini Vaso Decorativo Emoji</h3><p>Peça artesanal personalizada com pintura temática de emoji.</p></div>
+                <a class="btn-whats" href="https://wa.me." target="_blank">Encomendar no WhatsApp</a>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://githubusercontent.com" alt="Vaso Chão Grande">
+            <div class="card-info">
