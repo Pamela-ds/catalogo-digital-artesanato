@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ateliê Arte & Cultura - Catálogo Digital</title>
+    <title>Ateliê Arte & Artesanato - Catálogo Digital</title>
     <style>
         :root {
-            --cor-primaria: #8B4513; /* Tom terroso/madeira */
-            --cor-secundaria: #D2691E;
-            --cor-fundo: #FAF6F0;
+            --cor-primaria: #6D4C41; /* Tom terroso artesanal */
+            --cor-secundaria: #2E6F7E; /* Tom água/natureza */
+            --cor-fundo: #F8F6F2;
             --cor-texto: #2C2C2C;
             --branco: #FFFFFF;
         }
@@ -17,13 +17,13 @@
         body { background-color: var(--cor-fundo); color: var(--cor-texto); line-height: 1.6; }
 
         header {
-            background: linear-gradient(rgba(44, 24, 16, 0.8), rgba(44, 24, 16, 0.8)), url('https://unsplash.com') center/cover;
+            background: linear-gradient(rgba(38, 26, 21, 0.85), rgba(38, 26, 21, 0.85)), url('https://unsplash.com') center/cover;
             color: var(--branco);
             text-align: center;
             padding: 3rem 1.5rem;
         }
         header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
-        header p { max-width: 600px; margin: 0 auto; font-size: 1rem; opacity: 0.9; }
+        header p { max-width: 640px; margin: 0 auto; font-size: 1rem; opacity: 0.92; }
 
         .container { max-width: 1000px; margin: 0 auto; padding: 2rem 1rem; }
 
@@ -89,7 +89,7 @@
         footer {
             text-align: center;
             padding: 2rem 1rem;
-            background: #2C1810;
+            background: #261A15;
             color: var(--branco);
             margin-top: 3rem;
             font-size: 0.9rem;
@@ -99,24 +99,24 @@
 <body>
 
     <header>
-        <h1 id="nome-atelie">Ateliê Raízes de Embu</h1>
-        <p id="subtitulo-atelie">Arte manual, tradição e identidade cultural produzida artesanalmente em Embu das Artes - SP.</p>
+        <h1 id="nome-atelie">Ateliê Arte & Artesanato - Cotia</h1>
+        <p id="subtitulo-atelie">Fontes decorativas, peças artesanais exclusivas e criações feitas à mão sob encomenda em Cotia - SP.</p>
     </header>
 
     <main class="container">
         <section class="sobre">
-            <h2>Sobre o Artesão e o Processo Criativo</h2>
+            <h2>Sobre o Trabalho Artesanal</h2>
             <p id="historia-artesao">
-                Espaço dedicado à preservação do artesanato tradicional. Cada peça é esculpida e pintada à mão utilizando técnicas passadas de geração em geração, valorizando a cultura local e materiais sustentáveis.
+                Com trajetória iniciada na tradicional Feira de Artesanato do Centro de Cotia, o ateliê desenvolve peças artesanais variadas, com destaque para fontes decorativas e artigos feitos à mão. Cada criação une técnica manual, materiais selecionados e acabamento artístico para valorizar a cultura local e transformar ambientes.
             </p>
-            <p style="margin-top: 0.5rem; font-size: 0.9rem;"><strong>Endereço:</strong> <span id="endereco-atelie">Centro Histórico, Embu das Artes - SP</span></p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;"><strong>Localização:</strong> <span id="endereco-atelie">Cotia - SP (Atendimento e encomendas sob medida)</span></p>
         </section>
 
         <div class="filtros" id="container-filtros">
             <button class="btn-filtro ativo" onclick="filtrarPecas('todos', this)">Todas as Peças</button>
-            <button class="btn-filtro" onclick="filtrarPecas('ceramica', this)">Cerâmica</button>
-            <button class="btn-filtro" onclick="filtrarPecas('madeira', this)">Madeira</button>
-            <button class="btn-filtro" onclick="filtrarPecas('decoracao', this)">Decoração</button>
+            <button class="btn-filtro" onclick="filtrarPecas('fontes', this)">Fontes Decorativas</button>
+            <button class="btn-filtro" onclick="filtrarPecas('artesanato', this)">Artesanato & Decoração</button>
+            <button class="btn-filtro" onclick="filtrarPecas('encomenda', this)">Sob Encomenda</button>
         </div>
 
         <section class="grid-pecas" id="catalogo"></section>
@@ -124,40 +124,40 @@
 
     <footer>
         <p>Catálogo Digital desenvolvido como Projeto de Extensão Universitária - Sistemas de Informação.</p>
-        <p style="opacity: 0.7; font-size: 0.8rem; margin-top: 0.3rem;">Programa de Ação e Difusão Cultural</p>
+        <p style="opacity: 0.7; font-size: 0.8rem; margin-top: 0.3rem;">Programa de Ação e Difusão Cultural - Cotia/SP</p>
     </footer>
 
     <script>
-        // CONFIGURAÇÃO DO ARTESÃO (Basta editar estes dados após a entrevista)
-        const TELEFONE_WHATSAPP = "5511999999999"; // Colocar DDI + DDD + Número
+        // CONFIGURAÇÃO DO WHATSAPP (Substitua pelo número real com 55 + DDD)
+        const TELEFONE_WHATSAPP = "5511999999999";
 
-        // BANCO DE DADOS EM JSON DAS PEÇAS
+        // CATÁLOGO DE ARTESANATO (Atualizar com as fotos e nomes reais das peças)
         const pecas = [
             {
                 id: 1,
-                nome: "Vaso Terracota Esculpido",
-                categoria: "ceramica",
-                categoriaLabel: "Cerâmica",
-                descricao: "Peça modelada manualmente em argila natural com queima artesanal e acabamento rústico.",
-                preco: "R$ 85,00",
+                nome: "Fonte Artesanal Decorativa",
+                categoria: "fontes",
+                categoriaLabel: "Fontes Decorativas",
+                descricao: "Fonte produzida manualmente com acabamento rústico e queda d'água suave, ideal para ambientes internos e áreas de descanso.",
+                preco: "Sob consulta",
                 imagem: "https://unsplash.com"
             },
             {
                 id: 2,
-                nome: "Escultura Entalhada em Madeira",
-                categoria: "madeira",
-                categoriaLabel: "Madeira",
-                descricao: "Entalhe feito à mão em madeira de reaproveitamento, retratando a fauna brasileira.",
-                preco: "R$ 140,00",
+                nome: "Peça Decorativa Artesanal",
+                categoria: "artesanato",
+                categoriaLabel: "Artesanato & Decoração",
+                descricao: "Artigo decorativo confeccionado à mão com detalhes artísticos exclusivos, unindo criatividade e tradição manual.",
+                preco: "Sob consulta",
                 imagem: "https://unsplash.com"
             },
             {
                 id: 3,
-                nome: "Mandala Pintada à Mão",
-                categoria: "decoracao",
-                categoriaLabel: "Decoração",
-                descricao: "Pintura exclusiva com pigmentos naturais sobre base circular de MDF reflorestado.",
-                preco: "R$ 95,00",
+                nome: "Artesanato Personalizado Sob Encomenda",
+                categoria: "encomenda",
+                categoriaLabel: "Sob Encomenda",
+                descricao: "Criação de fontes e peças artesanais personalizadas conforme o tamanho, cores e estilo desejados pelo cliente.",
+                preco: "Orçamento via WhatsApp",
                 imagem: "https://unsplash.com"
             }
         ];
@@ -201,7 +201,6 @@
             }
         }
 
-        // Inicializa o catálogo
         renderizarCatalogo(pecas);
     </script>
 </body>
