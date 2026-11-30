@@ -8,7 +8,7 @@
         :root {
             --cor-primaria: #1E6091; /* Azul Água Profundo */
             --cor-secundaria: #2A85B5; /* Azul Claro */
-            --cor-fundo: #F0F5F9; /* Fundo azulado bem suave */
+            --cor-fundo: #F0F5F9;
             --cor-texto: #243442;
             --branco: #FFFFFF;
         }
@@ -25,7 +25,7 @@
         header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
         header p { max-width: 640px; margin: 0 auto; font-size: 1rem; opacity: 0.92; }
 
-        .container { max-width: 1000px; margin: 0 auto; padding: 2rem 1rem; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1rem; }
 
         .sobre {
             background: var(--branco);
@@ -52,7 +52,7 @@
 
         .grid-pecas {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
             gap: 1.5rem;
         }
 
@@ -68,7 +68,7 @@
         .card:hover { transform: translateY(-4px); }
         .card img, .card video {
             width: 100%;
-            height: 240px;
+            height: 250px;
             object-fit: cover;
             background: #dce6ee;
             display: block;
@@ -77,7 +77,7 @@
         .categoria-tag { font-size: 0.75rem; text-transform: uppercase; color: var(--cor-secundaria); font-weight: bold; }
         .card h3 { margin: 0.3rem 0; font-size: 1.15rem; color: #102A43; }
         .card p { font-size: 0.9rem; color: #486581; margin-bottom: 1rem; }
-        .preco { font-weight: bold; font-size: 1.1rem; color: var(--cor-primaria); margin-bottom: 0.8rem; }
+        .preco { font-weight: bold; font-size: 1.05rem; color: var(--cor-primaria); margin-bottom: 0.8rem; }
 
         .btn-whats {
             display: block;
@@ -106,23 +106,24 @@
 
     <header>
         <h1 id="nome-atelie">Ateliê Arte & Artesanato - Cotia</h1>
-        <p id="subtitulo-atelie">Fontes decorativas, peças artesanais exclusivas e criações feitas à mão sob encomenda em Cotia - SP.</p>
+        <p id="subtitulo-atelie">Fontes decorativas e peças artesanais exclusivas produzidas manualmente sob encomenda em Cotia - SP.</p>
     </header>
 
     <main class="container">
         <section class="sobre">
-            <h2>Sobre o Trabalho Artesanal</h2>
+            <h2>Nossa História e Trabalho Artesanal</h2>
             <p id="historia-artesao">
-                Com trajetória iniciada na tradicional Feira de Artesanato do Centro de Cotia, o ateliê desenvolve peças artesanais variadas, com destaque para fontes decorativas e artigos feitos à mão. Cada criação une técnica manual, materiais selecionados e acabamento artístico para valorizar a cultura local e transformar ambientes.
+                A paixão pelo artesanato começou em casa, antes mesmo da pandemia, com a produção manual de peças decorativas exclusivas. Com o crescimento do trabalho, o ateliê também marcou presença na tradicional Feira de Artesanato do Centro de Cotia, levando arte e criatividade diretamente ao público. Hoje, a produção funciona em formato home office em Cotia - SP, atendendo exclusivamente sob encomenda para criar fontes decorativas e artesanatos personalizados com acabamento manual detalhado.
             </p>
-            <p style="margin-top: 0.5rem; font-size: 0.9rem;"><strong>Localização:</strong> <span id="endereco-atelie">Cotia - SP (Atendimento e encomendas sob medida)</span></p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;"><strong>Atendimento:</strong> <span id="endereco-atelie">Cotia - SP (Produção artesanal em ateliê próprio — exclusivamente sob encomenda)</span></p>
         </section>
 
         <div class="filtros" id="container-filtros">
             <button class="btn-filtro ativo" onclick="filtrarPecas('todos', this)">Todas as Peças</button>
             <button class="btn-filtro" onclick="filtrarPecas('fontes', this)">Fontes Decorativas</button>
-            <button class="btn-filtro" onclick="filtrarPecas('artesanato', this)">Artesanato & Decoração</button>
-            <button class="btn-filtro" onclick="filtrarPecas('encomenda', this)">Sob Encomenda</button>
+            <button class="btn-filtro" onclick="filtrarPecas('vasos', this)">Vasos & Jardim</button>
+            <button class="btn-filtro" onclick="filtrarPecas('casa', this)">Casa & Organização</button>
+            <button class="btn-filtro" onclick="filtrarPecas('tematicos', this)">Temáticos & Presentes</button>
         </div>
 
         <section class="grid-pecas" id="catalogo"></section>
@@ -134,88 +135,99 @@
     </footer>
 
     <script>
-        // CONFIGURAÇÃO DO WHATSAPP (Substitua pelo número real com 55 + DDD)
+        // COLOQUE O WHATSAPP DA SUA MÃE AQUI (55 + 11 + número sem espaços)
         const TELEFONE_WHATSAPP = "5511999999999";
 
-        // CATÁLOGO DE PEÇAS (Suporta tipo: "imagem" ou tipo: "video")
         const pecas = [
+            // FONTES DECORATIVAS
             {
                 id: 1,
-                tipo: "imagem", // Troque para "video" quando subir o arquivo .mp4
-                arquivo: "foto1.jpg", // Nome do arquivo enviado ao GitHub (ex: "fonte1.mp4")
-                nome: "Fonte Artesanal Decorativa",
+                tipo: "video",
+                arquivo: "Fonte1.mp4",
+                nome: "Fonte Artesanal Decorativa (Vídeo)",
                 categoria: "fontes",
                 categoriaLabel: "Fontes Decorativas",
-                descricao: "Fonte produzida manualmente com acabamento rústico e queda d'água suave, ideal para ambientes internos e áreas de descanso.",
-                preco: "Sob consulta"
+                descricao: "Fonte produzida manualmente sob encomenda com queda d'água relaxante e acabamento artesanal.",
+                preco: "Sob encomenda"
             },
             {
                 id: 2,
-                tipo: "imagem",
-                arquivo: "foto2.jpg",
-                nome: "Peça Decorativa Artesanal",
-                categoria: "artesanato",
-                categoriaLabel: "Artesanato & Decoração",
-                descricao: "Artigo decorativo confeccionado à mão com detalhes artísticos exclusivos, unindo criatividade e tradição manual.",
-                preco: "Sob consulta"
+                tipo: "video",
+                arquivo: "fonte2.mp4",
+                nome: "Fonte Cascata Artesanal (Vídeo)",
+                categoria: "fontes",
+                categoriaLabel: "Fontes Decorativas",
+                descricao: "Modelo exclusivo confeccionado à mão para trazer harmonia e movimento para salas, varandas ou escritórios.",
+                preco: "Sob encomenda"
             },
             {
                 id: 3,
                 tipo: "imagem",
-                arquivo: "foto3.jpg",
-                nome: "Artesanato Personalizado Sob Encomenda",
-                categoria: "encomenda",
-                categoriaLabel: "Sob Encomenda",
-                descricao: "Criação de fontes e peças artesanais personalizadas conforme o tamanho, cores e estilo desejados pelo cliente.",
-                preco: "Orçamento via WhatsApp"
-            }
-        ];
+                arquivo: "fonte pet.jpg",
+                nome: "Fonte Bebedouro Pet Artesanal",
+                categoria: "fontes",
+                categoriaLabel: "Fontes Decorativas",
+                descricao: "Fonte decorativa e funcional ideal para manter a água fresca e em movimento para pets.",
+                preco: "Sob encomenda"
+            },
 
-        function renderizarCatalogo(lista) {
-            const container = document.getElementById('catalogo');
-            container.innerHTML = "";
+            // VASOS & JARDIM
+            {
+                id: 4,
+                tipo: "imagem",
+                arquivo: "3 vasos de planta.jpg",
+                nome: "Conjunto 3 Vasos de Planta",
+                categoria: "vasos",
+                categoriaLabel: "Vasos & Jardim",
+                descricao: "Trio de vasos artesanais decorativos para composições de plantas naturais ou artificiais.",
+                preco: "Sob encomenda"
+            },
+            {
+                id: 5,
+                tipo: "imagem",
+                arquivo: "vaso artesanal duplo.jpg",
+                nome: "Vaso Artesanal Duplo",
+                categoria: "vasos",
+                categoriaLabel: "Vasos & Jardim",
+                descricao: "Peça dupla produzida manualmente com design diferenciado para arranjos e suculentas.",
+                preco: "Sob encomenda"
+            },
+            {
+                id: 6,
+                tipo: "imagem",
+                arquivo: "vaso artesanal.jpg",
+                nome: "Vaso Decorativo Artesanal",
+                categoria: "vasos",
+                categoriaLabel: "Vasos & Jardim",
+                descricao: "Vaso confeccionado à mão com textura e pintura artesanal para decoração de interiores.",
+                preco: "Sob encomenda"
+            },
+            {
+                id: 7,
+                tipo: "imagem",
+                arquivo: "vaso artesanal2.jpg",
+                nome: "Vaso Artesanal Estilizado",
+                categoria: "vasos",
+                categoriaLabel: "Vasos & Jardim",
+                descricao: "Modelo artesanal exclusivo para destacar plantas e compor ambientes acolhedores.",
+                preco: "Sob encomenda"
+            },
+            {
+                id: 8,
+                tipo: "imagem",
+                arquivo: "planta.jpg",
+                nome: "Arranjo e Vaso Artesanal",
+                categoria: "vasos",
+                categoriaLabel: "Vasos & Jardim",
+                descricao: "Composição decorativa feita à mão para salas, mesas e varandas.",
+                preco: "Sob encomenda"
+            },
 
-            lista.forEach(peca => {
-                const mensagem = encodeURIComponent(`Olá! Vi a peça "${peca.nome}" no Catálogo Digital e gostaria de saber mais detalhes.`);
-                const linkWhats = `https://wa.me{TELEFONE_WHATSAPP}?text=${mensagem}`;
-
-                // Renderiza <video> se for vídeo, ou <img> se for foto
-                const midiaHTML = peca.tipo === "video"
-                    ? `<video src="${peca.arquivo}" controls muted loop playsinline></video>`
-                    : `<img src="${peca.arquivo}" alt="${peca.nome}">`;
-
-                container.innerHTML += `
-                    <article class="card">
-                        ${midiaHTML}
-                        <div class="card-body">
-                            <div>
-                                <span class="categoria-tag">${peca.categoriaLabel}</span>
-                                <h3>${peca.nome}</h3>
-                                <p>${peca.descricao}</p>
-                            </div>
-                            <div>
-                                <div class="preco">${peca.preco}</div>
-                                <a href="${linkWhats}" target="_blank" class="btn-whats">Encomendar no WhatsApp</a>
-                            </div>
-                        </div>
-                    </article>
-                `;
-            });
-        }
-
-        function filtrarPecas(categoria, botao) {
-            document.querySelectorAll('.btn-filtro').forEach(btn => btn.classList.remove('ativo'));
-            botao.classList.add('ativo');
-
-            if (categoria === 'todos') {
-                renderizarCatalogo(pecas);
-            } else {
-                const filtradas = pecas.filter(p => p.categoria === categoria);
-                renderizarCatalogo(filtradas);
-            }
-        }
-
-        renderizarCatalogo(pecas);
-    </script>
-</body>
-</html>
+            // CASA & ORGANIZAÇÃO
+            {
+                id: 9,
+                tipo: "imagem",
+                arquivo: "porta condimentos.jpg",
+                nome: "Porta-Condimentos Artesanal",
+                categoria: "casa",
+                categoriaLabel: "Casa & Organização",
