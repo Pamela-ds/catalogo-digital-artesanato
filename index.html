@@ -6,10 +6,10 @@
     <title>Ateliê Arte & Artesanato - Catálogo Digital</title>
     <style>
         :root {
-            --cor-primaria: #6D4C41; /* Tom terroso artesanal */
-            --cor-secundaria: #2E6F7E; /* Tom água/natureza */
-            --cor-fundo: #F8F6F2;
-            --cor-texto: #2C2C2C;
+            --cor-primaria: #1E6091; /* Azul Água Profundo */
+            --cor-secundaria: #2A85B5; /* Azul Claro */
+            --cor-fundo: #F0F5F9; /* Fundo azulado bem suave */
+            --cor-texto: #243442;
             --branco: #FFFFFF;
         }
 
@@ -17,7 +17,7 @@
         body { background-color: var(--cor-fundo); color: var(--cor-texto); line-height: 1.6; }
 
         header {
-            background: linear-gradient(rgba(38, 26, 21, 0.85), rgba(38, 26, 21, 0.85)), url('https://unsplash.com') center/cover;
+            background: linear-gradient(135deg, #102A43 0%, #1E6091 100%);
             color: var(--branco);
             text-align: center;
             padding: 3rem 1.5rem;
@@ -31,7 +31,7 @@
             background: var(--branco);
             padding: 1.5rem;
             border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            box-shadow: 0 2px 8px rgba(16, 42, 67, 0.08);
             margin-bottom: 2rem;
             border-left: 5px solid var(--cor-primaria);
         }
@@ -52,7 +52,7 @@
 
         .grid-pecas {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 1.5rem;
         }
 
@@ -60,17 +60,23 @@
             background: var(--branco);
             border-radius: 10px;
             overflow: hidden;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 3px 10px rgba(16, 42, 67, 0.1);
             display: flex;
             flex-direction: column;
             transition: transform 0.2s;
         }
         .card:hover { transform: translateY(-4px); }
-        .card img { width: 100%; height: 220px; object-fit: cover; background: #eee; }
+        .card img, .card video {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            background: #dce6ee;
+            display: block;
+        }
         .card-body { padding: 1.2rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
         .categoria-tag { font-size: 0.75rem; text-transform: uppercase; color: var(--cor-secundaria); font-weight: bold; }
-        .card h3 { margin: 0.3rem 0; font-size: 1.15rem; }
-        .card p { font-size: 0.9rem; color: #555; margin-bottom: 1rem; }
+        .card h3 { margin: 0.3rem 0; font-size: 1.15rem; color: #102A43; }
+        .card p { font-size: 0.9rem; color: #486581; margin-bottom: 1rem; }
         .preco { font-weight: bold; font-size: 1.1rem; color: var(--cor-primaria); margin-bottom: 0.8rem; }
 
         .btn-whats {
@@ -89,7 +95,7 @@
         footer {
             text-align: center;
             padding: 2rem 1rem;
-            background: #261A15;
+            background: #102A43;
             color: var(--branco);
             margin-top: 3rem;
             font-size: 0.9rem;
@@ -131,34 +137,37 @@
         // CONFIGURAÇÃO DO WHATSAPP (Substitua pelo número real com 55 + DDD)
         const TELEFONE_WHATSAPP = "5511999999999";
 
-        // CATÁLOGO DE ARTESANATO (Atualizar com as fotos e nomes reais das peças)
+        // CATÁLOGO DE PEÇAS (Suporta tipo: "imagem" ou tipo: "video")
         const pecas = [
             {
                 id: 1,
+                tipo: "imagem", // Troque para "video" quando subir o arquivo .mp4
+                arquivo: "foto1.jpg", // Nome do arquivo enviado ao GitHub (ex: "fonte1.mp4")
                 nome: "Fonte Artesanal Decorativa",
                 categoria: "fontes",
                 categoriaLabel: "Fontes Decorativas",
                 descricao: "Fonte produzida manualmente com acabamento rústico e queda d'água suave, ideal para ambientes internos e áreas de descanso.",
-                preco: "Sob consulta",
-                imagem: "https://unsplash.com"
+                preco: "Sob consulta"
             },
             {
                 id: 2,
+                tipo: "imagem",
+                arquivo: "foto2.jpg",
                 nome: "Peça Decorativa Artesanal",
                 categoria: "artesanato",
                 categoriaLabel: "Artesanato & Decoração",
                 descricao: "Artigo decorativo confeccionado à mão com detalhes artísticos exclusivos, unindo criatividade e tradição manual.",
-                preco: "Sob consulta",
-                imagem: "https://unsplash.com"
+                preco: "Sob consulta"
             },
             {
                 id: 3,
+                tipo: "imagem",
+                arquivo: "foto3.jpg",
                 nome: "Artesanato Personalizado Sob Encomenda",
                 categoria: "encomenda",
                 categoriaLabel: "Sob Encomenda",
                 descricao: "Criação de fontes e peças artesanais personalizadas conforme o tamanho, cores e estilo desejados pelo cliente.",
-                preco: "Orçamento via WhatsApp",
-                imagem: "https://unsplash.com"
+                preco: "Orçamento via WhatsApp"
             }
         ];
 
@@ -170,9 +179,14 @@
                 const mensagem = encodeURIComponent(`Olá! Vi a peça "${peca.nome}" no Catálogo Digital e gostaria de saber mais detalhes.`);
                 const linkWhats = `https://wa.me{TELEFONE_WHATSAPP}?text=${mensagem}`;
 
+                // Renderiza <video> se for vídeo, ou <img> se for foto
+                const midiaHTML = peca.tipo === "video"
+                    ? `<video src="${peca.arquivo}" controls muted loop playsinline></video>`
+                    : `<img src="${peca.arquivo}" alt="${peca.nome}">`;
+
                 container.innerHTML += `
                     <article class="card">
-                        <img src="${peca.imagem}" alt="${peca.nome}">
+                        ${midiaHTML}
                         <div class="card-body">
                             <div>
                                 <span class="categoria-tag">${peca.categoriaLabel}</span>
