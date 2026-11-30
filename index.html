@@ -6,8 +6,8 @@
     <title>Ateliê Arte & Artesanato - Catálogo Digital</title>
     <style>
         :root {
-            --cor-primaria: #1E6091; /* Azul Água Profundo */
-            --cor-secundaria: #2A85B5; /* Azul Claro */
+            --cor-primaria: #1E6091;
+            --cor-secundaria: #2A85B5;
             --cor-fundo: #F0F5F9;
             --cor-texto: #243442;
             --branco: #FFFFFF;
@@ -36,6 +36,20 @@
             border-left: 5px solid var(--cor-primaria);
         }
         .sobre h2 { color: var(--cor-primaria); margin-bottom: 0.5rem; font-size: 1.3rem; }
+
+        .btn-whats-topo {
+            display: inline-block;
+            margin-top: 1rem;
+            background: #25D366;
+            color: var(--branco);
+            text-decoration: none;
+            padding: 0.65rem 1.2rem;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+        .btn-whats-topo:hover { background: #1ebe5d; }
 
         .filtros { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; margin-bottom: 1.5rem; }
         .btn-filtro {
@@ -116,6 +130,7 @@
                 A paixão pelo artesanato começou em casa, antes mesmo da pandemia, com a produção manual de peças decorativas exclusivas. Com o crescimento do trabalho, o ateliê também marcou presença na tradicional Feira de Artesanato do Centro de Cotia, levando arte e criatividade diretamente ao público. Hoje, a produção funciona em formato home office em Cotia - SP, atendendo exclusivamente sob encomenda para criar fontes decorativas e artesanatos personalizados com acabamento manual detalhado.
             </p>
             <p style="margin-top: 0.5rem; font-size: 0.9rem;"><strong>Atendimento:</strong> <span id="endereco-atelie">Cotia - SP (Produção artesanal em ateliê próprio — exclusivamente sob encomenda)</span></p>
+            <a href="https://wa.me." target="_blank" class="btn-whats-topo">Falar no WhatsApp: (11) 98078-2810</a>
         </section>
 
         <div class="filtros" id="container-filtros">
@@ -130,104 +145,25 @@
     </main>
 
     <footer>
-        <p>Catálogo Digital desenvolvido como Projeto de Extensão Universitária - Sistemas de Informação.</p>
-        <p style="opacity: 0.7; font-size: 0.8rem; margin-top: 0.3rem;">Programa de Ação e Difusão Cultural - Cotia/SP</p>
+        <p>Ateliê Arte & Artesanato - Cotia/SP</p>
+        <p style="opacity: 0.75; font-size: 0.85rem; margin-top: 0.3rem;">Peças artesanais exclusivas feitas à mão sob encomenda | WhatsApp: (11) 98078-2810</p>
     </footer>
 
     <script>
-        // COLOQUE O WHATSAPP DA SUA MÃE AQUI (55 + 11 + número sem espaços)
-        const TELEFONE_WHATSAPP = "5511999999999";
+        const TELEFONE_WHATSAPP = "5511980782810";
 
         const pecas = [
             // FONTES DECORATIVAS
-            {
-                id: 1,
-                tipo: "video",
-                arquivo: "Fonte1.mp4",
-                nome: "Fonte Artesanal Decorativa (Vídeo)",
-                categoria: "fontes",
-                categoriaLabel: "Fontes Decorativas",
-                descricao: "Fonte produzida manualmente sob encomenda com queda d'água relaxante e acabamento artesanal.",
-                preco: "Sob encomenda"
-            },
-            {
-                id: 2,
-                tipo: "video",
-                arquivo: "fonte2.mp4",
-                nome: "Fonte Cascata Artesanal (Vídeo)",
-                categoria: "fontes",
-                categoriaLabel: "Fontes Decorativas",
-                descricao: "Modelo exclusivo confeccionado à mão para trazer harmonia e movimento para salas, varandas ou escritórios.",
-                preco: "Sob encomenda"
-            },
-            {
-                id: 3,
-                tipo: "imagem",
-                arquivo: "fonte pet.jpg",
-                nome: "Fonte Bebedouro Pet Artesanal",
-                categoria: "fontes",
-                categoriaLabel: "Fontes Decorativas",
-                descricao: "Fonte decorativa e funcional ideal para manter a água fresca e em movimento para pets.",
-                preco: "Sob encomenda"
-            },
+            { id: 1, tipo: "video", arquivo: "Fonte1.mp4", nome: "Fonte Artesanal Decorativa (Vídeo)", categoria: "fontes", categoriaLabel: "Fontes Decorativas", descricao: "Fonte produzida manualmente sob encomenda com queda d'água relaxante e acabamento artesanal.", preco: "Sob encomenda" },
+            { id: 2, tipo: "video", arquivo: "fonte2.mp4", nome: "Fonte Cascata Artesanal (Vídeo)", categoria: "fontes", categoriaLabel: "Fontes Decorativas", descricao: "Modelo exclusivo confeccionado à mão para trazer harmonia e movimento para salas, varandas ou escritórios.", preco: "Sob encomenda" },
+            { id: 3, tipo: "imagem", arquivo: "fonte pet.jpg", nome: "Fonte Bebedouro Pet Artesanal", categoria: "fontes", categoriaLabel: "Fontes Decorativas", descricao: "Fonte decorativa e funcional ideal para manter a água fresca e em movimento para pets.", preco: "Sob encomenda" },
 
             // VASOS & JARDIM
-            {
-                id: 4,
-                tipo: "imagem",
-                arquivo: "3 vasos de planta.jpg",
-                nome: "Conjunto 3 Vasos de Planta",
-                categoria: "vasos",
-                categoriaLabel: "Vasos & Jardim",
-                descricao: "Trio de vasos artesanais decorativos para composições de plantas naturais ou artificiais.",
-                preco: "Sob encomenda"
-            },
-            {
-                id: 5,
-                tipo: "imagem",
-                arquivo: "vaso artesanal duplo.jpg",
-                nome: "Vaso Artesanal Duplo",
-                categoria: "vasos",
-                categoriaLabel: "Vasos & Jardim",
-                descricao: "Peça dupla produzida manualmente com design diferenciado para arranjos e suculentas.",
-                preco: "Sob encomenda"
-            },
-            {
-                id: 6,
-                tipo: "imagem",
-                arquivo: "vaso artesanal.jpg",
-                nome: "Vaso Decorativo Artesanal",
-                categoria: "vasos",
-                categoriaLabel: "Vasos & Jardim",
-                descricao: "Vaso confeccionado à mão com textura e pintura artesanal para decoração de interiores.",
-                preco: "Sob encomenda"
-            },
-            {
-                id: 7,
-                tipo: "imagem",
-                arquivo: "vaso artesanal2.jpg",
-                nome: "Vaso Artesanal Estilizado",
-                categoria: "vasos",
-                categoriaLabel: "Vasos & Jardim",
-                descricao: "Modelo artesanal exclusivo para destacar plantas e compor ambientes acolhedores.",
-                preco: "Sob encomenda"
-            },
-            {
-                id: 8,
-                tipo: "imagem",
-                arquivo: "planta.jpg",
-                nome: "Arranjo e Vaso Artesanal",
-                categoria: "vasos",
-                categoriaLabel: "Vasos & Jardim",
-                descricao: "Composição decorativa feita à mão para salas, mesas e varandas.",
-                preco: "Sob encomenda"
-            },
-
-            // CASA & ORGANIZAÇÃO
-            {
-                id: 9,
-                tipo: "imagem",
-                arquivo: "porta condimentos.jpg",
-                nome: "Porta-Condimentos Artesanal",
-                categoria: "casa",
-                categoriaLabel: "Casa & Organização",
+            { id: 4, tipo: "imagem", arquivo: "3 vasos de planta.jpg", nome: "Conjunto 3 Vasos de Planta", categoria: "vasos", categoriaLabel: "Vasos & Jardim", descricao: "Trio de vasos artesanais decorativos para composições de plantas naturais ou artificiais.", preco: "Sob encomenda" },
+            { id: 5, tipo: "imagem", arquivo: "vaso artesanal duplo.jpg", nome: "Vaso Artesanal Duplo", categoria: "vasos", categoriaLabel: "Vasos & Jardim", descricao: "Peça dupla produzida manualmente com design diferenciado para arranjos e suculentas.", preco: "Sob encomenda" },
+            { id: 6, tipo: "imagem", arquivo: "vaso artesanal.jpg", nome: "Vaso Decorativo Artesanal", categoria: "vasos", categoriaLabel: "Vasos & Jardim", descricao: "Vaso confeccionado à mão com textura e pintura artesanal para decoração de interiores.", preco: "Sob encomenda" },
+            { id: 7, tipo: "imagem", arquivo: "vaso artesanal2.jpg", nome: "Vaso Artesanal Estilizado", categoria: "vasos", categoriaLabel: "Vasos & Jardim", descricao: "Modelo artesanal exclusivo para destacar plantas e compor ambientes acolhedores.", preco: "Sob encomenda" },
+            { id: 8, tipo: "imagem", arquivo: "planta.jpg", nome: "Arranjo e Vaso Artesanal", categoria: "vasos", categoriaLabel: "Vasos & Jardim", descricao: "Composição decorativa feita à mão para salas, mesas e varandas.", preco: "Sob encomenda" },
+            { id: 9, tipo: "imagem", arquivo: "vaso de planta emoji.jpg", nome: "Vaso de Planta Emoji", categoria: "vasos", categoriaLabel: "Vasos & Jardim", descricao: "Vaso artesanal divertido com expressão de emoji para dar um toque criativo ao ambiente.", preco: "Sob encomenda" },
+            { id: 10, tipo: "imagem", arquivo: "vaso emoji estrela.jpg", nome: "Vaso Emoji Estrela", categoria: "vasos", categoriaLabel: "Vasos & Jardim", descricao: "Vaso decorativo pintado à mão com tema emoji estrela, ideal para suculentas e presentes.", preco: "Sob encomenda" },
+            { id: 11, tipo: "imagem", arquivo: "vaso emoji.jpg", nome: "Mini Vaso Decorativo Emoji", categoria: "vasos", categoriaLabel: "Vasos & Jardim", descricao: "Peça artesanal personalizada com pintura temática de emoji para mesas e estantes.", preco: "Sob encomenda" },
