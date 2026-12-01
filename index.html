@@ -242,6 +242,52 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        .artesanato-cultural {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid var(--primaria);
+            box-shadow: 0 3px 12px rgba(0,0,0,.07);
+            margin-bottom: 35px;
+        }
+        .artesanato-cultural h2, .artesanato-cultural h3 {
+            color: var(--primaria);
+            margin-bottom: 12px;
+        }
+        .cultural-conteudo {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 25px;
+            align-items: center;
+        }
+        .cultural-foto img {
+            display: block;
+            width: 100%;
+            max-height: 380px;
+            object-fit: contain;
+            background: var(--fundo);
+            border-radius: 10px;
+        }
+        .cultural-conteudo p { margin-bottom: 12px; }
+        .btn-instagram {
+            display: inline-block;
+            background: var(--primaria);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .btn-instagram:hover { background: var(--secundaria); }
+        .btn-instagram:focus-visible, .cultural-foto:focus-visible {
+            outline: 3px solid var(--secundaria);
+            outline-offset: 4px;
+        }
+        @media (max-width: 600px) {
+            .cultural-conteudo { grid-template-columns: 1fr; }
+            .artesanato-cultural { padding: 18px; }
+        }
     </style>
 </head>
 
@@ -283,6 +329,26 @@
             <strong>Atendimento:</strong>
             Vendas e encomendas pelo WhatsApp.
         </p>
+    </section>
+
+    <section class="artesanato-cultural" id="artesanato-sustentavel">
+        <h2>Artesanato, Cultura e Sustentabilidade</h2>
+        <div class="cultural-conteudo">
+            <a class="cultural-foto" href="https://www.instagram.com/reel/CeBTxJVgH4M/"
+               target="_blank" rel="noopener noreferrer">
+                <img src="fonteartesanal.jpeg"
+                     alt="Fonte decorativa artesanal — clique para conhecer os materiais no Instagram"
+                     loading="lazy">
+            </a>
+            <div>
+                <h3>Transformando materiais em arte</h3>
+                <p>Você sabia que uma garrafa PET de 5 litros pode ser transformada em uma fonte decorativa?</p>
+                <p>A Rose Artesanatos valoriza o trabalho manual, a criatividade e o reaproveitamento de materiais, unindo artesanato, cultura e sustentabilidade.</p>
+                <p>Em seu Instagram, a artesã apresenta os materiais necessários para a confecção de uma fonte artesanal, compartilhando conhecimentos e incentivando o reaproveitamento de materiais.</p>
+                <a class="btn-instagram" href="https://www.instagram.com/reel/CeBTxJVgH4M/"
+                   target="_blank" rel="noopener noreferrer">Confira o vídeo no Instagram</a>
+            </div>
+        </div>
     </section>
 
     <h2 class="titulo-secao">Conheça nossos produtos</h2>
@@ -385,24 +451,10 @@
         },
 
         {
-            nome: "Vaso de Planta Emoji",
+            nome: "Conjunto de Vasos Emoji",
             categoria: "vasos",
             imagem: "vasodeplantaemoji.jpg",
-            descricao: "Vaso decorativo colorido com temática divertida."
-        },
-
-        {
-            nome: "Vaso Emoji",
-            categoria: "vasos",
-            imagem: "vasoemoji.jpg",
-            descricao: "Peça artesanal colorida para decoração."
-        },
-
-        {
-            nome: "Vaso Emoji Estrela",
-            categoria: "vasos",
-            imagem: "vasoemojiestrela.jpg",
-            descricao: "Vaso decorativo com acabamento colorido."
+            descricao: "Conjunto artesanal de vasos com temática emoji."
         },
 
         {
