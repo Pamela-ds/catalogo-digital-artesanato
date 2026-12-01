@@ -3,10 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Ateliê Fontes & Arte - Peças artesanais, decoração e utilidades produzidas manualmente em Cotia - SP.">
-
-    <title>Ateliê Fontes & Arte - Catálogo Digital</title>
+    <meta name="description" content="Rose Artesanatos: fontes decorativas e peças artesanais feitas à mão. Produção e vendas sob encomenda.">
+    <title>Rose Artesanatos | Catálogo Digital</title>
 
     <style>
         :root {
@@ -103,10 +101,7 @@
 
         .grid-pecas {
             display: grid;
-            grid-template-columns: repeat(
-                auto-fit,
-                minmax(240px, 1fr)
-            );
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 24px;
         }
 
@@ -126,14 +121,13 @@
 
         .card img {
             width: 100%;
-            height: 250px;
+            height: 240px;
             object-fit: contain;
             background: #f5f5f5;
-            display: block;
         }
 
         .imagem-indisponivel {
-            height: 250px;
+            height: 240px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -141,7 +135,6 @@
             color: #666;
             text-align: center;
             padding: 15px;
-            font-size: .9rem;
         }
 
         .card-body {
@@ -197,7 +190,6 @@
             text-align: center;
             padding: 30px;
             color: #666;
-            grid-column: 1 / -1;
         }
 
         footer {
@@ -225,7 +217,7 @@
 
             .card img,
             .imagem-indisponivel {
-                height: 175px;
+                height: 165px;
             }
 
             .card-body {
@@ -256,32 +248,40 @@
 <body>
 
 <header>
-    <h1>Ateliê Fontes & Arte</h1>
-
+    <h1>Rose Artesanatos</h1>
     <p>
-        Arte, criatividade e dedicação em cada detalhe.
-        Peças artesanais produzidas manualmente sob encomenda
-        em Cotia - SP.
+        Criatividade, dedicação e carinho em cada detalhe.
+        Peças artesanais feitas à mão, produzidas sob encomenda.
     </p>
 </header>
 
 <main class="container">
 
     <section class="sobre">
-        <h2>Sobre o Trabalho Artesanal</h2>
+        <h2>Conheça nossa história</h2>
 
         <p>
-            Com trajetória iniciada na tradicional Feira de
-            Artesanato do Centro de Cotia, o ateliê dedica-se
-            à criação artesanal de fontes decorativas e peças
-            artísticas feitas à mão. Cada obra une criatividade,
-            acabamento manual e atenção aos detalhes para levar
-            beleza e personalidade aos ambientes.
+            O Rose Artesanatos nasceu antes da pandemia,
+            a partir de um trabalho artesanal desenvolvido
+            na própria residência. Com o passar do tempo,
+            o ateliê ganhou espaço na tradicional Feira de
+            Artesanato do Centro de Cotia, onde suas peças
+            passaram a ser apresentadas ao público.
         </p>
 
         <p style="margin-top:12px;">
-            <strong>Localização:</strong>
-            Cotia - SP (Atendimento e encomendas sob medida).
+            Atualmente, o trabalho é realizado em home office,
+            com produção e vendas sob encomenda. O ateliê
+            dedica-se à criação artesanal de fontes decorativas
+            e peças artísticas feitas à mão. Cada peça é
+            desenvolvida com criatividade, dedicação e atenção
+            aos detalhes, levando beleza e personalidade
+            aos ambientes.
+        </p>
+
+        <p style="margin-top:12px;">
+            <strong>Atendimento:</strong>
+            Vendas e encomendas pelo WhatsApp.
         </p>
     </section>
 
@@ -290,7 +290,7 @@
     <nav class="filtros" aria-label="Categorias de produtos">
 
         <button class="btn-filtro ativo" data-categoria="todos">
-            Todos os produtos
+            Todos
         </button>
 
         <button class="btn-filtro" data-categoria="fontes">
@@ -311,20 +311,23 @@
 
     </nav>
 
-    <section
-        class="grid-pecas"
-        id="catalogo"
-        aria-live="polite">
+    <section class="grid-pecas" id="catalogo" aria-live="polite">
     </section>
 
 </main>
 
 <footer>
-    <p>Ateliê Fontes & Arte - Cotia/SP</p>
+    <p>
+        <strong>Rose Artesanatos</strong>
+    </p>
 
     <p style="margin-top:8px;">
-        Catálogo Digital desenvolvido como Projeto de
-        Extensão Universitária - Sistemas de Informação.
+        Produção artesanal sob encomenda.
+    </p>
+
+    <p style="margin-top:8px;">
+        Catálogo Digital desenvolvido como Projeto de Extensão
+        Universitária - Sistemas de Informação.
     </p>
 
     <p style="opacity:.7; font-size:.8rem; margin-top:8px;">
@@ -334,30 +337,24 @@
 
 <script>
 
-    // CONFIGURAÇÃO DO WHATSAPP
-    // Substitua pelo número verdadeiro do ateliê.
-    // Formato: 55 + DDD + número, sem espaços.
+    // WHATSAPP DO ATELIÊ
+    const TELEFONE_WHATSAPP = "5511980782810";
 
-    const TELEFONE_WHATSAPP = "5511999999999";
-
-
-    // CATÁLOGO COM AS 24 FOTOGRAFIAS
-    // Os arquivos estão diretamente na raiz do GitHub.
-    // Não utilizar a pasta imagens/ nos caminhos.
+    // CATÁLOGO DE PRODUTOS
+    // As fotografias estão na raiz do repositório.
 
     const pecas = [
 
-        // 1 - FONTES DECORATIVAS
+        // FONTES DECORATIVAS
 
         {
-            nome: "Fonte Pet",
+            nome: "Fonte Bebedouro Pet",
             categoria: "fontes",
             imagem: "fontepet.jpg",
             descricao: "Peça artesanal decorativa com temática pet."
         },
 
-
-        // 2 - VASOS E JARDIM
+        // VASOS E JARDIM
 
         {
             nome: "Enfeite para Plantas",
@@ -377,14 +374,14 @@
             nome: "Vaso Artesanal Decorado",
             categoria: "vasos",
             imagem: "vasoartesanato2.jpg",
-            descricao: "Peça decorativa artesanal."
+            descricao: "Peça decorativa artesanal para ambientes."
         },
 
         {
-            nome: "Conjunto de Vasos Artesanais",
+            nome: "Vasos Artesanais em Dupla",
             categoria: "vasos",
             imagem: "vasoartesanalduplo.jpg",
-            descricao: "Conjunto de vasos decorativos produzidos artesanalmente."
+            descricao: "Conjunto decorativo artesanal."
         },
 
         {
@@ -404,7 +401,7 @@
         {
             nome: "Vaso Emoji Estrela",
             categoria: "vasos",
-            imagem: "vasoemojestrela.jpg",
+            imagem: "vasoemojiestrela.jpg",
             descricao: "Vaso decorativo com acabamento colorido."
         },
 
@@ -436,8 +433,7 @@
             descricao: "Conjunto de vasos decorativos."
         },
 
-
-        // 3 - UTILIDADES ARTESANAIS
+        // UTILIDADES ARTESANAIS
 
         {
             nome: "Porta-Condimentos",
@@ -456,7 +452,7 @@
         {
             nome: "Porta-Algodão e Cotonetes",
             categoria: "utilidades",
-            imagem: "portalencomumdecidalgodaodecotonete.jpg",
+            imagem: "portalencoumidecidoalgodaoecotonete.jpg",
             descricao: "Peça artesanal para organização do banheiro."
         },
 
@@ -495,8 +491,7 @@
             descricao: "Peça artesanal para decoração do banheiro."
         },
 
-
-        // 4 - DECORAÇÃO E PRESENTES
+        // DECORAÇÃO E PRESENTES
 
         {
             nome: "Cofre Homem-Aranha",
@@ -506,7 +501,7 @@
         },
 
         {
-            nome: "Fruteira",
+            nome: "Fruteira Time",
             categoria: "decoracao",
             imagem: "fruteiratime.jpg",
             descricao: "Peça artesanal decorativa."
@@ -515,8 +510,8 @@
         {
             nome: "Porta-Lápis Homem-Aranha",
             categoria: "decoracao",
-            imagem: "portalapishomemaranha.jpg",
-            descricao: "Peça decorativa para organização de materiais."
+            imagem: "lapishomemaranha.jpg",
+            descricao: "Peça decorativa para organização de lápis e materiais."
         },
 
         {
@@ -528,18 +523,7 @@
 
     ];
 
-
-    // NOMES DAS CATEGORIAS
-
-    const nomesCategorias = {
-        fontes: "Fontes decorativas",
-        vasos: "Vasos e jardim",
-        utilidades: "Utilidades artesanais",
-        decoracao: "Decoração e presentes"
-    };
-
-
-    // FUNÇÃO PARA EXIBIR OS PRODUTOS
+    // EXIBIÇÃO DOS PRODUTOS
 
     function renderizarCatalogo(lista) {
 
@@ -548,28 +532,22 @@
         catalogo.innerHTML = "";
 
         if (lista.length === 0) {
-
             catalogo.innerHTML =
                 '<p class="sem-produtos">Nenhum produto encontrado nesta categoria.</p>';
-
             return;
         }
 
         lista.forEach(peca => {
 
             const mensagem = encodeURIComponent(
-                `Olá! Vi o produto "${peca.nome}" no catálogo do Ateliê Fontes & Arte e gostaria de mais informações.`
+                `Olá! Vi o produto "${peca.nome}" no catálogo do Rose Artesanatos e gostaria de mais informações.`
             );
 
             const linkWhats =
                 `https://wa.me/${TELEFONE_WHATSAPP}?text=${mensagem}`;
 
-
             const card = document.createElement("article");
             card.className = "card";
-
-
-            // FOTOGRAFIA DO PRODUTO
 
             const imagem = document.createElement("img");
 
@@ -578,65 +556,44 @@
             imagem.loading = "lazy";
 
             imagem.onerror = function() {
-
                 const aviso = document.createElement("div");
-
                 aviso.className = "imagem-indisponivel";
-
                 aviso.textContent =
                     "Fotografia não encontrada: " + peca.imagem;
-
                 imagem.replaceWith(aviso);
-
             };
 
-
-            // INFORMAÇÕES DO PRODUTO
-
             const corpo = document.createElement("div");
-
             corpo.className = "card-body";
 
-
             const categoria = document.createElement("span");
-
             categoria.className = "categoria-tag";
 
-            categoria.textContent =
-                nomesCategorias[peca.categoria];
+            const nomesCategorias = {
+                fontes: "Fontes decorativas",
+                vasos: "Vasos e jardim",
+                utilidades: "Utilidades artesanais",
+                decoracao: "Decoração e presentes"
+            };
 
+            categoria.textContent = nomesCategorias[peca.categoria];
 
             const titulo = document.createElement("h3");
-
             titulo.textContent = peca.nome;
 
-
             const descricao = document.createElement("p");
-
             descricao.textContent = peca.descricao;
 
-
             const preco = document.createElement("div");
-
             preco.className = "preco";
-
             preco.textContent = "Preço: sob consulta";
 
-
-            // BOTÃO DO WHATSAPP
-
             const botao = document.createElement("a");
-
             botao.className = "btn-whats";
-
             botao.href = linkWhats;
-
             botao.target = "_blank";
-
             botao.rel = "noopener noreferrer";
-
             botao.textContent = "Encomendar pelo WhatsApp";
-
 
             corpo.append(
                 categoria,
@@ -654,7 +611,6 @@
 
     }
 
-
     // FILTROS DAS CATEGORIAS
 
     const botoes = document.querySelectorAll(".btn-filtro");
@@ -663,34 +619,29 @@
 
         botao.addEventListener("click", function() {
 
-            botoes.forEach(item => {
-                item.classList.remove("ativo");
-            });
+            botoes.forEach(item =>
+                item.classList.remove("ativo")
+            );
 
             this.classList.add("ativo");
 
             const categoria = this.dataset.categoria;
 
             if (categoria === "todos") {
-
                 renderizarCatalogo(pecas);
-
             } else {
-
                 const filtradas = pecas.filter(
                     peca => peca.categoria === categoria
                 );
 
                 renderizarCatalogo(filtradas);
-
             }
 
         });
 
     });
 
-
-    // CARREGAMENTO INICIAL DO CATÁLOGO
+    // CARREGAMENTO INICIAL
 
     renderizarCatalogo(pecas);
 
