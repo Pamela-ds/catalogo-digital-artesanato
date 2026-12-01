@@ -288,6 +288,29 @@
             .cultural-conteudo { grid-template-columns: 1fr; }
             .artesanato-cultural { padding: 18px; }
         }
+        .galeria-fonte {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+        .galeria-fonte figure { margin: 0; }
+        .galeria-fonte img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: contain;
+            background: var(--fundo);
+            border-radius: 10px;
+        }
+        .galeria-fonte figcaption {
+            text-align: center;
+            font-size: .85rem;
+            margin-top: 5px;
+        }
+        @media (max-width: 600px) {
+            .galeria-fonte { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
     </style>
 </head>
 
@@ -348,6 +371,34 @@
                 <a class="btn-instagram" href="https://www.instagram.com/reel/CeHu8QnpXNx/"
                    target="_blank" rel="noopener noreferrer">Confira o vídeo no Instagram</a>
             </div>
+        </div>
+        <h3 style="margin-top:25px;">Galeria da fonte artesanal</h3>
+        <p>Conheça a fonte artesanal em quatro fotografias.</p>
+        <div class="galeria-fonte">
+            <figure>
+                <a href="fotofonte1.jpeg" target="_blank" rel="noopener noreferrer">
+                    <img src="fotofonte1.jpeg" alt="Fonte artesanal — fotografia 1" loading="lazy">
+                </a>
+                <figcaption>Foto 1</figcaption>
+            </figure>
+            <figure>
+                <a href="fotofonte2.jpeg" target="_blank" rel="noopener noreferrer">
+                    <img src="fotofonte2.jpeg" alt="Fonte artesanal — fotografia 2" loading="lazy">
+                </a>
+                <figcaption>Foto 2</figcaption>
+            </figure>
+            <figure>
+                <a href="fotofonte3.jpeg" target="_blank" rel="noopener noreferrer">
+                    <img src="fotofonte3.jpeg" alt="Fonte artesanal — fotografia 3" loading="lazy">
+                </a>
+                <figcaption>Foto 3</figcaption>
+            </figure>
+            <figure>
+                <a href="fotofonte4.jpeg" target="_blank" rel="noopener noreferrer">
+                    <img src="fotofonte4.jpeg" alt="Fonte artesanal — fotografia 4" loading="lazy">
+                </a>
+                <figcaption>Foto 4</figcaption>
+            </figure>
         </div>
     </section>
 
