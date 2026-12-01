@@ -172,7 +172,7 @@
 
         .btn-whats {
             display: block;
-            background: var(--whatsapp);
+            background: #167a3d;
             color: white;
             text-align: center;
             text-decoration: none;
@@ -183,7 +183,7 @@
         }
 
         .btn-whats:hover {
-            background: #1ebe5d;
+            background: #126332;
         }
 
         .sem-produtos {
@@ -237,7 +237,7 @@
             }
         }
 
-        @media (max-width: 360px) {
+        @media (max-width: 420px) {
             .grid-pecas {
                 grid-template-columns: 1fr;
             }
@@ -303,14 +303,22 @@
             background: var(--fundo);
             border-radius: 10px;
         }
-        .galeria-fonte figcaption {
-            text-align: center;
-            font-size: .85rem;
-            margin-top: 5px;
-        }
+        .galeria-fonte button { border: 0; background: transparent; cursor: zoom-in; width: 100%; }
+        .visualizador { border: 0; padding: 0; background: transparent; color: white; max-width: none; max-height: none; width: 100%; height: 100%; margin: auto; }
+        .visualizador::backdrop { background: rgba(0,0,0,.94); }
+        .visualizador[open] { display: flex; align-items: center; justify-content: center; }
+        .visualizador img { max-width: 82vw; max-height: 85vh; max-height: 85dvh; object-fit: contain; touch-action: pan-y; }
+        .visualizador button { position: absolute; background: rgba(45,45,45,.85); color: white; border: 1px solid #888; border-radius: 50%; width: 44px; height: 44px; font-size: 28px; cursor: pointer; z-index: 1; }
+        .visualizador .anterior { left: 8px; top: 50%; transform: translateY(-50%); }
+        .visualizador .proxima { right: 8px; top: 50%; transform: translateY(-50%); }
+        .visualizador .fechar { top: 12px; right: 12px; }
+        @media (max-width: 600px) { .visualizador img { max-width: 100vw; } }
         @media (max-width: 600px) {
             .galeria-fonte { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
+        button:focus-visible, a:focus-visible { outline: 3px solid #4A8B9C; outline-offset: 3px; }
+        .visualizador button:focus-visible { outline-color: white; }
+        body:has(.visualizador[open]) { overflow: hidden; }
     </style>
 </head>
 
@@ -330,7 +338,7 @@
         <h2>Conheça nossa história</h2>
 
         <p>
-            O Rose Artesanatos nasceu antes da pandemia,
+            A Rose Artesanatos nasceu antes da pandemia,
             a partir de um trabalho artesanal desenvolvido
             na própria residência. Com o passar do tempo,
             o ateliê ganhou espaço na tradicional Feira de
@@ -339,8 +347,8 @@
         </p>
 
         <p style="margin-top:12px;">
-            Atualmente, o trabalho é realizado em home office,
-            com produção e vendas sob encomenda. O ateliê
+            Atualmente, a produção artesanal é realizada na própria residência da artesã, em Cotia – SP,
+            com vendas on-line e produção sob encomenda. O ateliê
             dedica-se à criação artesanal de fontes decorativas
             e peças artísticas feitas à mão. Cada peça é
             desenvolvida com criatividade, dedicação e atenção
@@ -350,7 +358,7 @@
 
         <p style="margin-top:12px;">
             <strong>Atendimento:</strong>
-            Vendas e encomendas pelo WhatsApp.
+            Vendas e encomendas pelo WhatsApp, sem atendimento presencial ao público.
         </p>
     </section>
 
@@ -360,44 +368,39 @@
             <a class="cultural-foto" href="https://www.instagram.com/reel/CeHu8QnpXNx/"
                target="_blank" rel="noopener noreferrer">
                 <img src="fonteartesanal.jpeg"
-                     alt="Fonte decorativa artesanal — clique para conhecer os materiais no Instagram"
+                     alt="Fonte decorativa artesanal — clique para assistir ao vídeo no Instagram"
                      loading="lazy">
             </a>
             <div>
                 <h3>Transformando materiais em arte</h3>
                 <p>Você sabia que uma garrafa PET de 5 litros pode ser transformada em uma fonte decorativa?</p>
                 <p>A Rose Artesanatos valoriza o trabalho manual, a criatividade e o reaproveitamento de materiais, unindo artesanato, cultura e sustentabilidade.</p>
-                <p>Em seu Instagram, a artesã apresenta os materiais necessários para a confecção de uma fonte artesanal, compartilhando conhecimentos e incentivando o reaproveitamento de materiais.</p>
+                <p>Em seu Instagram, a artesã compartilha conhecimentos sobre a confecção de uma fonte artesanal, incentivando o aprendizado e o reaproveitamento de materiais.</p>
                 <a class="btn-instagram" href="https://www.instagram.com/reel/CeHu8QnpXNx/"
                    target="_blank" rel="noopener noreferrer">Confira o vídeo no Instagram</a>
             </div>
         </div>
-        <h3 style="margin-top:25px;">Galeria da fonte artesanal</h3>
-        <p>Conheça a fonte artesanal em quatro fotografias.</p>
+        <h3 style="margin-top:25px;">Conheça a fonte artesanal</h3>
         <div class="galeria-fonte">
             <figure>
-                <a href="fotofonte1.jpeg" target="_blank" rel="noopener noreferrer">
-                    <img src="fotofonte1.jpeg" alt="Fonte artesanal — fotografia 1" loading="lazy">
-                </a>
-                <figcaption>Foto 1</figcaption>
+                <button type="button" class="abrir-foto" data-indice="0" aria-label="Ampliar fotografia da fonte artesanal">
+                    <img src="fotofonte1.jpeg" alt="Fonte artesanal" loading="lazy">
+                </button>
             </figure>
             <figure>
-                <a href="fotofonte2.jpeg" target="_blank" rel="noopener noreferrer">
-                    <img src="fotofonte2.jpeg" alt="Fonte artesanal — fotografia 2" loading="lazy">
-                </a>
-                <figcaption>Foto 2</figcaption>
+                <button type="button" class="abrir-foto" data-indice="1" aria-label="Ampliar fotografia da fonte artesanal">
+                    <img src="fotofonte2.jpeg" alt="Fonte artesanal" loading="lazy">
+                </button>
             </figure>
             <figure>
-                <a href="fotofonte3.jpeg" target="_blank" rel="noopener noreferrer">
-                    <img src="fotofonte3.jpeg" alt="Fonte artesanal — fotografia 3" loading="lazy">
-                </a>
-                <figcaption>Foto 3</figcaption>
+                <button type="button" class="abrir-foto" data-indice="2" aria-label="Ampliar fotografia da fonte artesanal">
+                    <img src="fotofonte3.jpeg" alt="Fonte artesanal" loading="lazy">
+                </button>
             </figure>
             <figure>
-                <a href="fotofonte4.jpeg" target="_blank" rel="noopener noreferrer">
-                    <img src="fotofonte4.jpeg" alt="Fonte artesanal — fotografia 4" loading="lazy">
-                </a>
-                <figcaption>Foto 4</figcaption>
+                <button type="button" class="abrir-foto" data-indice="3" aria-label="Ampliar fotografia da fonte artesanal">
+                    <img src="fotofonte4.jpeg" alt="Fonte artesanal" loading="lazy">
+                </button>
             </figure>
         </div>
     </section>
@@ -406,23 +409,23 @@
 
     <nav class="filtros" aria-label="Categorias de produtos">
 
-        <button class="btn-filtro ativo" data-categoria="todos">
+        <button type="button" aria-pressed="true" class="btn-filtro ativo" data-categoria="todos">
             Todos
         </button>
 
-        <button class="btn-filtro" data-categoria="fontes">
+        <button type="button" aria-pressed="false" class="btn-filtro" data-categoria="fontes">
             Fontes decorativas
         </button>
 
-        <button class="btn-filtro" data-categoria="vasos">
+        <button type="button" aria-pressed="false" class="btn-filtro" data-categoria="vasos">
             Vasos e jardim
         </button>
 
-        <button class="btn-filtro" data-categoria="utilidades">
+        <button type="button" aria-pressed="false" class="btn-filtro" data-categoria="utilidades">
             Utilidades artesanais
         </button>
 
-        <button class="btn-filtro" data-categoria="decoracao">
+        <button type="button" aria-pressed="false" class="btn-filtro" data-categoria="decoracao">
             Decoração e presentes
         </button>
 
@@ -439,12 +442,12 @@
     </p>
 
     <p style="margin-top:8px;">
-        Produção artesanal sob encomenda.
+        Produção artesanal sob encomenda — Cotia, SP.
     </p>
 
     <p style="margin-top:8px;">
-        Catálogo Digital desenvolvido como Projeto de Extensão
-        Universitária - Sistemas de Informação.
+        Catálogo digital desenvolvido como projeto de extensão
+        universitária — Sistemas de Informação.
     </p>
 
     <p style="opacity:.7; font-size:.8rem; margin-top:8px;">
@@ -452,7 +455,45 @@
     </p>
 </footer>
 
+<dialog id="visualizador" class="visualizador" aria-label="Galeria de fotografias da fonte artesanal">
+    <button type="button" class="fechar" aria-label="Fechar">&times;</button>
+    <button type="button" class="anterior" aria-label="Foto anterior">&#10094;</button>
+    <img id="foto-ampliada" alt="Fonte artesanal ampliada">
+    <button type="button" class="proxima" aria-label="Próxima foto">&#10095;</button>
+</dialog>
 <script>
+    const visualizador = document.getElementById('visualizador');
+    const fotoAmpliada = document.getElementById('foto-ampliada');
+    const fotosGaleria = Array.from(document.querySelectorAll('.abrir-foto img'), img => img.getAttribute('src'));
+    let fotoAtual = 0;
+    function mostrarFoto(indice) {
+        fotoAtual = (indice + fotosGaleria.length) % fotosGaleria.length;
+        fotoAmpliada.src = fotosGaleria[fotoAtual];
+    }
+    document.querySelectorAll('.abrir-foto').forEach(botao => {
+        botao.addEventListener('click', () => {
+            mostrarFoto(Number(botao.dataset.indice));
+            visualizador.showModal();
+        });
+    });
+    visualizador.querySelector('.anterior').addEventListener('click', () => mostrarFoto(fotoAtual - 1));
+    visualizador.querySelector('.proxima').addEventListener('click', () => mostrarFoto(fotoAtual + 1));
+    visualizador.querySelector('.fechar').addEventListener('click', () => visualizador.close());
+    visualizador.addEventListener('click', e => { if (e.target === visualizador) visualizador.close(); });
+    visualizador.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); mostrarFoto(fotoAtual - 1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); mostrarFoto(fotoAtual + 1); }
+    });
+    let inicioToque = null;
+    fotoAmpliada.addEventListener('touchstart', e => { inicioToque = e.changedTouches[0].clientX; }, {passive: true});
+    fotoAmpliada.addEventListener('touchend', e => {
+        if (inicioToque === null) return;
+        const distancia = e.changedTouches[0].clientX - inicioToque;
+        if (Math.abs(distancia) > 45) mostrarFoto(fotoAtual + (distancia < 0 ? 1 : -1));
+        inicioToque = null;
+    }, {passive: true});
+    fotoAmpliada.addEventListener('touchcancel', () => { inicioToque = null; });
+
 
     // WHATSAPP DO ATELIÊ
     const TELEFONE_WHATSAPP = "5511980782810";
@@ -465,7 +506,7 @@
         // FONTES DECORATIVAS
 
         {
-            nome: "Fonte Bebedouro Pet",
+            nome: "Fonte Bebedouro para Pets",
             categoria: "fontes",
             imagem: "fontepet.jpg",
             descricao: "Peça artesanal decorativa com temática pet."
@@ -530,7 +571,7 @@
         },
 
         {
-            nome: "Conjunto de Vasos de Planta",
+            nome: "Conjunto de Vasos de Plantas",
             categoria: "vasos",
             imagem: "vasosdeplanta.jpg",
             descricao: "Conjunto de vasos decorativos."
@@ -567,7 +608,7 @@
         },
 
         {
-            nome: "Porta-Papel Higiênico Enfermagem",
+            nome: "Porta-Papel Higiênico com Tema de Enfermagem",
             categoria: "utilidades",
             imagem: "portapapelhigienicoenfermagem.jpg",
             descricao: "Modelo decorativo com temática de enfermagem."
@@ -581,7 +622,7 @@
         },
 
         {
-            nome: "Porta de Condimentos",
+            nome: "Porta-Condimentos",
             categoria: "utilidades",
             imagem: "portedecondimentos.jpg",
             descricao: "Peça artesanal para organização da cozinha."
@@ -604,7 +645,7 @@
         },
 
         {
-            nome: "Fruteira Time",
+            nome: "Fruteira com Tema de Time",
             categoria: "decoracao",
             imagem: "fruteiratime.jpg",
             descricao: "Peça artesanal decorativa."
@@ -643,7 +684,7 @@
         lista.forEach(peca => {
 
             const mensagem = encodeURIComponent(
-                `Olá! Vi o produto "${peca.nome}" no catálogo do Rose Artesanatos e gostaria de mais informações.`
+                `Olá! Vi o produto "${peca.nome}" no catálogo da Rose Artesanatos e gostaria de mais informações.`
             );
 
             const linkWhats =
@@ -662,7 +703,7 @@
                 const aviso = document.createElement("div");
                 aviso.className = "imagem-indisponivel";
                 aviso.textContent =
-                    "Fotografia não encontrada: " + peca.imagem;
+                    "Fotografia indisponível no momento.";
                 imagem.replaceWith(aviso);
             };
 
@@ -723,10 +764,11 @@
         botao.addEventListener("click", function() {
 
             botoes.forEach(item =>
-                item.classList.remove("ativo")
+                (item.classList.remove("ativo"), item.setAttribute("aria-pressed", "false"))
             );
 
             this.classList.add("ativo");
+            this.setAttribute("aria-pressed", "true");
 
             const categoria = this.dataset.categoria;
 
